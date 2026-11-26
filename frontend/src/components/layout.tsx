@@ -72,7 +72,10 @@ export function Layout() {
               {showWallet && <div className="wallet-popover">
                 <strong>Portefeuille connecté</strong><CopyValue value={wallet.account} />
                 <p>{wallet.roleLoading ? "Lecture des permissions…" : wallet.roleError ? "Permissions indisponibles" : roleLabel || "Citoyen"}</p>
-                <Button size="sm" variant="outline" onClick={() => { wallet.disconnect(); setShowWallet(false); }}>Déconnecter la session</Button>
+                <Button size="sm" variant="outline" disabled={wallet.connecting} onClick={() => void wallet.connect()}>
+                  {wallet.connecting ? "Sélection dans MetaMask…" : "Changer de compte"}
+                </Button>
+                <Button size="sm" variant="outline" disabled={wallet.connecting} onClick={() => { wallet.disconnect(); setShowWallet(false); }}>Déconnecter la session</Button>
               </div>}
             </> : <Button size="sm" variant="outline" disabled={wallet.connecting} onClick={() => void wallet.connect()}><Wallet size={16} /><span>{wallet.connecting ? "Connexion…" : "Connecter MetaMask"}</span></Button>}
           </div>

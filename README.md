@@ -44,17 +44,17 @@ Les suites peuvent aussi être exécutées avec `npm.cmd run test:contract` et `
 | ID de chaîne | `31337` |
 | Devise | `ETH` |
 
-Utilisez un profil de navigateur dédié à Hardhat. Dans MetaMask, importez les comptes de test avec les clés affichées par **votre** terminal Hardhat, puis sélectionnez le compte requis. Les cinq premiers comptes préfinancés correspondent aux index suivants.
+Utilisez un profil de navigateur dédié à Hardhat. Dans MetaMask, importez les comptes de test avec les clés affichées par **votre** terminal Hardhat, puis sélectionnez le compte requis.
 
-| Index | Rôle initial | Usage |
+| Index Hardhat | Compte | Adresse publique |
 | --- | --- | --- |
-| 0 | Administration | Enregistrer des équipes, attribuer ou révoquer un rôle |
-| 1 | Municipalité | Gérer les dossiers, affecter, clôturer et importer |
-| 2 | Citoyen | Déclarer et suivre ses propres dossiers |
-| 3 | Équipe Éclairage | Démarrer, commenter et résoudre les dossiers affectés |
-| 4 | Équipe Voirie et Réseaux | Même rôle, avec une affectation indépendante |
+| 16 | Administration | `0x2546BcD3c84621e976D8185a91A922aE77ECEc30` |
+| 19 | Municipalité | `0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199` |
+| 0 | Citizen01 | `0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266` |
+| 2 | UrbanTeam01 | `0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC` |
+| 5 | UrbanTeam02 | `0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc` |
 
-La consultation publique fonctionne sans portefeuille. L’interface lit les droits par `hasRole` sur le contrat. Sélectionnez un autre compte directement dans MetaMask lorsque vous changez de rôle.
+La consultation publique fonctionne sans portefeuille. L’interface lit les droits par `hasRole` sur le contrat. Pour changer de rôle, sélectionnez un autre compte dans MetaMask ou utilisez **Changer de compte** dans le menu du portefeuille de CivicLedger. Si MetaMask affiche plusieurs comptes, sélectionnez celui à utiliser dans la demande de connexion.
 
 ## Import Excel et CSV
 

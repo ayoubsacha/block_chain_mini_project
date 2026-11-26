@@ -14,6 +14,16 @@
     "test": "npm run test -w blockchain && npm run test -w frontend",
     "test:contract": "npm run test -w blockchain",
     "test:frontend": "npm run test -w frontend",
-    "build": "npm run build -w frontend"
+    "build": "npm run build -w frontend",
+    "demo:setup": "node demo/setup.mjs",
+    "demo:prepare": "node demo/run.mjs prepare",
+    "demo:test": "node demo/run.mjs test",
+    "demo:record": "node demo/run.mjs record",
+    "demo:record:manual": "node demo/run.mjs manual"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@synthetixio/synpress-metamask": "0.0.14",
+    "ffmpeg-static": "5.3.0"
   }
 }

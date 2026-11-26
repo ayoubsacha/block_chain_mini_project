@@ -13,7 +13,7 @@ import { summarizeIssues } from "@/features/municipality/analytics";
 import { sameAddress, statusColors, Status, type Issue } from "@/types/registry";
 
 function MunicipalCharts({ issues }: { issues: Issue[] }) {
-  const { byStatus, byCategory, activity } = summarizeIssues(issues);
+  const { byStatus, byCategory, byPriority, activity } = summarizeIssues(issues);
   if (!issues.length) return <section className="panel"><EmptyState title="Aucune donnée à représenter" description="Les graphiques seront disponibles après la première inscription." /></section>;
   return <div className="chart-grid">
     <section className="panel chart-panel">
@@ -38,13 +38,23 @@ function MunicipalCharts({ issues }: { issues: Issue[] }) {
         <ul className="chart-legend">{byStatus.map((item, index) => <li key={item.name}><span style={{ background: statusColors[index] }} />{item.name}<strong>{item.value}</strong></li>)}</ul>
       </div>
     </section>
-    <section className="panel chart-panel category-chart">
+    <section className="panel chart-panel">
       <div className="panel-heading"><div><h2>Signalements par catégorie</h2><p>Tous statuts confondus.</p></div></div>
       <div className="chart category-plot" role="img" aria-label={byCategory.map(({ name, value }) => name + " " + value).join(", ")}>
         <ResponsiveContainer width="100%" height="100%"><BarChart layout="vertical" data={byCategory} margin={{ left: 7, right: 20 }}>
           <CartesianGrid horizontal={false} stroke="#e8eef5" /><XAxis type="number" allowDecimals={false} tickLine={false} axisLine={false} fontSize={11} />
           <YAxis type="category" dataKey="name" width={140} axisLine={false} tickLine={false} fontSize={12} tick={{ fill: "#526178" }} />
           <Tooltip formatter={(value) => [value, "Signalements"]} /><Bar dataKey="value" fill="#2563eb" radius={[0, 4, 4, 0]} barSize={16} isAnimationActive={false} />
+        </BarChart></ResponsiveContainer>
+      </div>
+    </section>
+    <section className="panel chart-panel">
+      <div className="panel-heading"><div><h2>Répartition par priorité</h2><p>Tous statuts confondus.</p></div></div>
+      <div className="chart category-plot" role="img" aria-label={byPriority.map(({ name, value }) => name + " " + value).join(", ")}>
+        <ResponsiveContainer width="100%" height="100%"><BarChart layout="vertical" data={byPriority} margin={{ left: 7, right: 20 }}>
+          <CartesianGrid horizontal={false} stroke="#e8eef5" /><XAxis type="number" allowDecimals={false} tickLine={false} axisLine={false} fontSize={11} />
+          <YAxis type="category" dataKey="name" width={75} axisLine={false} tickLine={false} fontSize={12} tick={{ fill: "#526178" }} />
+          <Tooltip formatter={(value) => [value, "Signalements"]} /><Bar dataKey="value" fill="#536e9c" radius={[0, 4, 4, 0]} barSize={20} isAnimationActive={false} />
         </BarChart></ResponsiveContainer>
       </div>
     </section>

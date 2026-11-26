@@ -6,21 +6,21 @@ Le parcours vérifié le 26 novembre 2026 a utilisé le registre `0xB7f8BC63Bbca
 
 1. Dans trois terminaux PowerShell, suivez la procédure du [README](../README.md). Laissez Hardhat et Vite actifs. Le jeu seed ajoute huit dossiers de statuts différents.
 2. Dans un profil MetaMask réservé au développement, configurez Hardhat Local à `http://127.0.0.1:8545`, chaîne `31337`, devise `ETH`.
-3. Importez les comptes 0 à 4 à partir des clés affichées par votre nœud. Les adresses attendues figurent dans la sortie du déploiement. Gardez les clés hors du champ de capture ou de vidéo.
+3. Importez les comptes 16, 19, 0, 2 et 5 à partir des clés affichées par votre nœud. Les adresses attendues figurent dans le [README](../README.md#metamask) et la sortie du déploiement. Gardez les clés hors du champ de capture ou de vidéo.
 
 ## Parcours principal
 
 | Étape | Compte | Action et résultat à vérifier |
 | --- | --- | --- |
 | Consultation | Aucun | Ouvrez l’accueil et le registre. Les dossiers seed sont visibles en lecture publique. Recherchez un ID ou filtrez par priorité. |
-| Déclaration | Citoyen, index 2 | Créez un signalement d’éclairage au « Passage des Églantiers », priorité **Élevée**. Prévisualisez, signez et ouvrez le nouveau `CITY-LIVE-`. Vérifiez le statut **Signalé**, la date et l’adresse réelle. |
-| Autorisation refusée | Citoyen, index 2 | Vérifiez l’absence d’action d’affectation et ouvrez directement `/municipalite`. L’accès est réservé. Le cas de refus d’une affectation directe est couvert par le test Solidity « assigns only active registered teams and only from the municipality ». |
-| Affectation | Municipalité, index 1 | Ouvrez **Tableau municipal**, puis le dossier depuis **Gestion des dossiers**. Choisissez **Affecter une équipe**, sélectionnez Équipe Éclairage et confirmez. Le statut devient **Affecté**. |
-| Intervention | Équipe Éclairage, index 3 | Ouvrez **Interventions** et le nouveau dossier. Démarrez, ajoutez un commentaire de diagnostic, puis résolvez avec une note de réparation. |
-| Cloisonnement | Équipe Voirie et Réseaux, index 4 | Ouvrez le même dossier par le registre public. Les actions techniques restent masquées pour cette adresse. |
-| Clôture | Municipalité, index 1 | Clôturez avec un commentaire de contrôle. Vérifiez les six entrées de l’historique et les hashes. |
+| Déclaration | Citizen01, index 0 | Créez un signalement d’éclairage au « Passage des Églantiers », priorité **Élevée**. Prévisualisez, signez et ouvrez le nouveau `CITY-LIVE-`. Vérifiez le statut **Signalé**, la date et l’adresse réelle. |
+| Autorisation refusée | Citizen01, index 0 | Vérifiez l’absence d’action d’affectation et ouvrez directement `/municipalite`. L’accès est réservé. Le cas de refus d’une affectation directe est couvert par le test Solidity « assigns only active registered teams and only from the municipality ». |
+| Affectation | Municipalité, index 19 | Ouvrez **Tableau municipal**, puis le dossier depuis **Gestion des dossiers**. Choisissez **Affecter une équipe**, sélectionnez UrbanTeam01 et confirmez. Le statut devient **Affecté**. |
+| Intervention | UrbanTeam01, index 2 | Ouvrez **Interventions** et le nouveau dossier. Démarrez, ajoutez un commentaire de diagnostic, puis résolvez avec une note de réparation. |
+| Cloisonnement | UrbanTeam02, index 5 | Ouvrez le même dossier par le registre public. Les actions techniques restent masquées pour cette adresse. |
+| Clôture | Municipalité, index 19 | Clôturez avec un commentaire de contrôle. Vérifiez les six entrées de l’historique et les hashes. |
 | Audit | Aucun | Déconnectez la session applicative. Dans **Registre d’audit**, filtrez par l’identifiant. Ouvrez **Détails RPC** et vérifiez l’acteur, le bloc et le gaz. |
-| Administration | Administration, index 0 | Consultez le rôle d’une équipe. Enregistrez une équipe fictive sur un compte de développement disponible. Attribuez, puis révoquez un rôle de municipalité sur ce compte. |
+| Administration | Administration, index 16 | Consultez le rôle d’une équipe. Enregistrez une équipe fictive sur un compte de développement disponible. Attribuez, puis révoquez un rôle de municipalité sur ce compte. |
 
 ## Import et reprise
 

@@ -47,6 +47,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const [connecting, setConnecting] = useState(false);
   const [error, setError] = useState("");
   const active = useRef(false);
+  const pendingConnection = useRef(false);
   const version = useRef(0);
 
   const applySession = useCallback(async (ethereum: InjectedWallet, accounts?: string[]) => {
@@ -64,6 +65,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     const ethereum = injected();
     if (!active.current || !ethereum) return;
     setWallet(emptyWallet);
+    setError("");
     void applySession(ethereum, accounts).catch((failure) => setError(explainError(failure).message));
   }, [applySession]);
 
@@ -73,31 +75,46 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     const accountsChanged = (...values: unknown[]) => refreshFromEvent(values[0] as string[]);
     const chainChanged = () => refreshFromEvent();
     const disconnected = () => { version.current++; setWallet(emptyWallet); };
+    const focused = () => {
+      if (!active.current || pendingConnection.current) return;
+      void applySession(ethereum).catch((failure) => setError(explainError(failure).message));
+    };
     ethereum.on?.("accountsChanged", accountsChanged);
     ethereum.on?.("chainChanged", chainChanged);
     ethereum.on?.("disconnect", disconnected);
+    window.addEventListener("focus", focused);
     return () => {
       ethereum.removeListener?.("accountsChanged", accountsChanged);
       ethereum.removeListener?.("chainChanged", chainChanged);
       ethereum.removeListener?.("disconnect", disconnected);
+      window.removeEventListener("focus", focused);
     };
-  }, [refreshFromEvent]);
+  }, [applySession, refreshFromEvent]);
 
   async function connect() {
+    if (pendingConnection.current) return;
     const ethereum = injected();
     if (!ethereum) {
       setError("MetaMask est indisponible. Installez l’extension dans votre navigateur pour signer.");
       return;
     }
+    pendingConnection.current = true;
     setConnecting(true);
     setError("");
     try {
-      const accounts = await ethereum.request({ method: "eth_requestAccounts" }) as string[];
+      const granted = await ethereum.request({ method: "eth_accounts" }) as string[];
+      if (ethereum.isMetaMask && granted.length) {
+        // MetaMask can silently reuse an existing site permission in eth_requestAccounts.
+        await ethereum.request({ method: "wallet_requestPermissions", params: [{ eth_accounts: {} }] });
+      } else {
+        await ethereum.request({ method: "eth_requestAccounts" });
+      }
       active.current = true;
-      await applySession(ethereum, accounts);
+      await applySession(ethereum);
     } catch (failure) {
       setError(explainError(failure).message);
     } finally {
+      pendingConnection.current = false;
       setConnecting(false);
     }
   }
@@ -110,8 +127,10 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   }
 
   async function switchNetwork() {
+    if (pendingConnection.current) return;
     const ethereum = injected();
     if (!ethereum) return;
+    pendingConnection.current = true;
     setConnecting(true);
     setError("");
     try {
@@ -133,6 +152,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     } catch (failure) {
       setError(explainError(failure).message);
     } finally {
+      pendingConnection.current = false;
       setConnecting(false);
     }
   }
@@ -149,12 +169,13 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     const ethereum = injected();
     if (!deployment || deploymentError) throw new Error("Le contrat local est indisponible.");
     if (!ethereum || !active.current || !wallet.account) throw new Error("Connectez MetaMask pour signer une transaction.");
+    if (pendingConnection.current) throw new Error("Terminez la demande en cours dans MetaMask avant de signer.");
     const [chain, accounts] = await Promise.all([
       ethereum.request({ method: "eth_chainId" }),
       ethereum.request({ method: "eth_accounts" }) as Promise<string[]>,
     ]);
     if (Number(chain) !== network.chainId) throw new Error("Sélectionnez Hardhat Local dans MetaMask.");
-    if (!active.current || !sameAddress(accounts[0], wallet.account)) {
+    if (!active.current || pendingConnection.current || !sameAddress(accounts[0], wallet.account)) {
       throw new Error("Le compte MetaMask a changé. Vérifiez le compte et relancez l’opération.");
     }
     const signer = await new BrowserProvider(ethereum).getSigner(wallet.account);

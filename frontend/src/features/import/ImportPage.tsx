@@ -202,7 +202,12 @@ function ImportWizard() {
         });
         if (result.ok) {
           for (const row of toSend) pending.delete(row.line);
-          setResults((previous) => [...previous, { rows: toSend, phase: "confirmed", hash: result.receipt.hash,
+          const registered = result.receipt.logs.flatMap((log) => {
+            if (!sameAddress(log.address, String(result.contract.target))) return [];
+            const entry = result.contract.interface.parseLog(log);
+            return entry?.name === "IssueCreated" ? [{ externalId: String(entry.args.externalIssueId), id: entry.args.issueId as bigint }] : [];
+          });
+          setResults((previous) => [...previous, { rows: toSend, phase: "confirmed", hash: result.receipt.hash, registered,
             message: "Confirmé au bloc #" + result.receipt.blockNumber + "." }]);
         } else {
           setResults((previous) => [...previous, { rows: toSend, phase: result.phase, hash: result.hash, message: result.message }]);
@@ -246,7 +251,13 @@ function ImportWizard() {
         <Button variant="outline" size="sm" disabled={!!work} onClick={reset}>Nouvel import</Button></div>
       {results.length ? <div className="table-scroll"><table><thead><tr><th>Lignes</th><th>Résultat</th><th>Transaction</th></tr></thead>
         <tbody>{results.map((entry, index) => <tr key={index}>
-          <td className="audit-comment">{entry.rows.map(identifier).join(", ")}</td>
+          <td className="audit-comment">{entry.rows.map((row) => {
+            const externalId = identifier(row);
+            const report = entry.registered?.find((registered) => registered.externalId === externalId);
+            return <div key={row.line}>{report
+              ? <Link to={"/signalements/" + report.id}>{externalId} · #{String(report.id)}</Link>
+              : externalId}</div>;
+          })}</td>
           <td><span className={"badge " + (entry.phase === "confirmed" ? "status-3" : entry.phase === "duplicate" ? "status-4" : "priority-3")}>
             {{ confirmed: "Confirmé", rejected: "Annulé", failed: "Échec", duplicate: "Déjà inscrit" }[entry.phase]}</span><small className="table-id">{entry.message}</small></td>
           <td>{entry.hash && <><CopyValue value={entry.hash} label="Copier le hash du lot" /><Button size="sm" variant="ghost" onClick={() => setHash(entry.hash!)}>Détails RPC</Button></>}</td>

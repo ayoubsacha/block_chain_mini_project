@@ -19,7 +19,10 @@ subtask(TASK_COMPILE_SOLIDITY_GET_SOLC_BUILD).setAction(
 const config: HardhatUserConfig = {
   solidity: { version: "0.8.28", settings: { optimizer: { enabled: true, runs: 200 } } },
   networks: {
-    hardhat: { chainId: 31337 },
+    hardhat: {
+      chainId: 31337,
+      ...(process.env.CIVIC_DEMO_MNEMONIC && { accounts: { mnemonic: process.env.CIVIC_DEMO_MNEMONIC } }),
+    },
     localhost: { url: "http://127.0.0.1:8545", chainId: 31337 },
   },
 };

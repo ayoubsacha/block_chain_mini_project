@@ -213,7 +213,6 @@ form .field-error { color: #a72137; }
 .chart-grid { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: 15px; }
 .chart { height: 205px; margin: 0 12px 10px; min-width: 0; }
 .chart-panel { overflow: hidden; }
-.category-chart { grid-column: 1 / -1; }
 .category-plot { height: 238px; }
 .donut-view { display: grid; grid-template-columns: minmax(90px, 1fr) minmax(120px, .95fr); align-items: center; gap: 2px; padding: 0 17px 12px 8px; }
 .donut-chart { height: 180px; }

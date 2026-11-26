@@ -10,4 +10,6 @@ frontend/dist/
 frontend/public/deployment.json
 deployments/localhost.json
 tmp/
+demo/.runtime/
 *.log
+docs

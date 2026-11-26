@@ -6,6 +6,7 @@ export interface BatchResult {
   rows: PreviewRow[];
   phase: "confirmed" | "rejected" | "failed" | "duplicate";
   hash?: string;
+  registered?: { externalId: string; id: bigint }[];
   message: string;
 }
 

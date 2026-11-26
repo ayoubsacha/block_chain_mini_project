@@ -27,7 +27,7 @@ function Detail({ issue }: { issue: Issue }) {
       <dl className="detail-grid">
         <div><dt>Date déclarée</dt><dd>{dateLabel(issue.reportDate)}</dd></div>
         <div><dt>Inscription blockchain</dt><dd>{timeLabel(issue.createdAt)}</dd></div>
-        <div><dt>Portefeuille déclarant</dt><dd><CopyValue value={issue.reporter} label="Copier le déclarant" /></dd></div>
+        <div><dt>Portefeuille déclarant</dt><dd><CopyValue value={issue.reporter} label="Copier le déclarant" full /></dd></div>
         <div><dt>Équipe affectée</dt><dd>{issue.assignedTeam !== ZeroAddress ?
           <>{team && <span className="team-label">{team.name}{!team.active && " · rôle révoqué"}</span>}<CopyValue value={issue.assignedTeam} label="Copier l’équipe" /></> : "Aucune affectation"}</dd></div>
         {issue.reportedByLabel && <div><dt>Référence déclarant du fichier</dt><dd>{issue.reportedByLabel}</dd></div>}
