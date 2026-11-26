@@ -1,0 +1,8 @@
+issueId,issueType,location,description,reportDate,priority,reportedBy,assignedTo,status
+CITY-BAD-001,StreetLight,Rue des Aulnes,Lampadaire en panne.,2026-01-10,High,Témoin01,Équipe Éclairage,Reported
+city-bad-001,RoadDamage,Rue des Aulnes,Doublon volontaire avec une casse différente.,2026-01-10,Low,Témoin02,,Reported
+CITY-BAD-002,WasteCollection,,Lieu manquant.,2026-01-10,Medium,Témoin03,,Reported
+CITY-BAD-003,TypeInconnu,Place du Vent,Valeurs et date invalides.,2026-02-30,Urgent,Témoin04,,Reported
+CITY-BAD-004,WaterLeak,Impasse du Parc,Le fichier indique déjà une résolution.,2026-01-10,Low,Témoin05,,Resolved
+CITY-LIVE-42,Other,Allée des Violettes,Identifiant réservé.,2026-01-10,Low,Témoin06,,Reported
+CITY-MIX-001,TrafficSignal,Rond-point de la Corniche,Ligne valide dans le fichier mixte.,2026-01-10,Medium,Témoin07,Équipe Éclairage,Reported

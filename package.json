@@ -1,0 +1,19 @@
+{
+  "name": "civicledger",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["blockchain", "frontend"],
+  "engines": {"node": "^22.12.0 || ^24.0.0"},
+  "scripts": {
+    "setup": "npm ci",
+    "chain": "npm run chain -w blockchain",
+    "compile": "npm run compile -w blockchain",
+    "deploy:local": "npm run deploy:local -w blockchain",
+    "seed:local": "npm run seed:local -w blockchain",
+    "dev": "npm run dev -w frontend",
+    "test": "npm run test -w blockchain && npm run test -w frontend",
+    "test:contract": "npm run test -w blockchain",
+    "test:frontend": "npm run test -w frontend",
+    "build": "npm run build -w frontend"
+  }
+}
